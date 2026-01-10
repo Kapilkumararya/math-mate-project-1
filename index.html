@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Math Mate - Equation Solver</title>
     
-    <!-- Tailwind CSS (Utility classes) -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- Math.js Library (For parsing custom equations) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +25,7 @@
                 <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Math Mate</h1>
                 <p class="text-xs text-slate-400">Advanced Function Evaluator</p>
             </div>
-            <!-- Home Button (Visible on sub-pages) -->
+            <!-- Home Button -->
             <button onclick="showPage('home-page')" class="text-slate-400 hover:text-white transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -34,19 +37,19 @@
         <div id="home-page" class="page-section flex-1 p-8 flex flex-col items-center justify-center space-y-6">
             <h2 class="text-xl text-slate-300">Choose a Solver</h2>
             
-            <button onclick="showPage('poly-page')" class="group w-full max-w-sm p-6 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg border border-blue-500/30 hover:scale-[1.02] transition-all duration-300">
+            <button onclick="showPage('poly-page')" class="group w-full max-w-sm p-5 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg border border-blue-500/30 hover:scale-[1.02] transition-all duration-300">
                 <div class="flex items-center space-x-4">
                     <div class="p-3 bg-blue-500/20 rounded-xl">
                         <span class="text-3xl">📈</span>
                     </div>
                     <div class="text-left">
                         <h3 class="text-lg font-bold text-white">Polynomials</h3>
-                        <p class="text-sm text-blue-200">Linear, Quadratic, Cubic, Quartic</p>
+                        <p class="text-sm text-blue-200">Linear, Quadratic, Cubic...</p>
                     </div>
                 </div>
             </button>
 
-            <button onclick="showPage('trig-page')" class="group w-full max-w-sm p-6 bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl shadow-lg border border-purple-500/30 hover:scale-[1.02] transition-all duration-300">
+            <button onclick="showPage('trig-page')" class="group w-full max-w-sm p-5 bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl shadow-lg border border-purple-500/30 hover:scale-[1.02] transition-all duration-300">
                 <div class="flex items-center space-x-4">
                     <div class="p-3 bg-purple-500/20 rounded-xl">
                         <span class="text-3xl">〰️</span>
@@ -54,6 +57,19 @@
                     <div class="text-left">
                         <h3 class="text-lg font-bold text-white">Trigonometry</h3>
                         <p class="text-sm text-purple-200">Sin, Cos, Tan functions</p>
+                    </div>
+                </div>
+            </button>
+
+            <!-- New Custom Button -->
+            <button onclick="showPage('custom-page')" class="group w-full max-w-sm p-5 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl shadow-lg border border-emerald-500/30 hover:scale-[1.02] transition-all duration-300">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-emerald-500/20 rounded-xl">
+                        <span class="text-3xl">⌨️</span>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-bold text-white">Custom Equation</h3>
+                        <p class="text-sm text-emerald-200">Paste any expression</p>
                     </div>
                 </div>
             </button>
@@ -65,9 +81,7 @@
                 <h2 class="text-2xl font-bold text-blue-400 mb-1">Polynomials</h2>
                 <p class="text-sm text-slate-400" id="poly-equation-preview">Select an equation type</p>
             </div>
-
             <div class="space-y-6 w-full max-w-lg mx-auto">
-                <!-- Select Type -->
                 <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700">
                     <label class="block text-sm text-slate-400 mb-2">Equation Degree</label>
                     <select id="poly-type" class="w-full bg-slate-800 text-white p-3 rounded-lg border border-slate-600 focus:border-blue-500 focus:outline-none">
@@ -77,27 +91,17 @@
                         <option value="quartic">Quartic (Degree 4)</option>
                     </select>
                 </div>
-
-                <!-- Coefficients Grid -->
                 <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700">
                     <h3 class="text-sm font-semibold text-slate-300 mb-3 border-b border-slate-700 pb-2">Coefficients</h3>
-                    <div id="coeff-container" class="grid grid-cols-2 gap-4">
-                        <!-- JS injects inputs here -->
-                    </div>
+                    <div id="coeff-container" class="grid grid-cols-2 gap-4"></div>
                 </div>
-
-                <!-- X Input -->
                 <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700 flex items-center gap-4">
                     <div class="flex-1">
                         <label class="text-xs text-slate-400 font-bold ml-1">Value of x</label>
                         <input type="number" id="poly-x" placeholder="Enter x" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg p-3 text-white mt-1 focus:border-blue-500 outline-none">
                     </div>
-                    <button onclick="calculatePoly()" class="h-12 px-6 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg shadow-lg mt-5 transition-colors">
-                        Calculate
-                    </button>
+                    <button onclick="calculatePoly()" class="h-12 px-6 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg shadow-lg mt-5 transition-colors">Calculate</button>
                 </div>
-
-                <!-- Result -->
                 <div class="mt-4 text-center p-4 bg-slate-950 rounded-xl border border-blue-500/30">
                     <p class="text-slate-500 text-xs mb-1" id="poly-equation-display">Result</p>
                     <p class="text-4xl font-mono text-blue-400" id="poly-result">---</p>
@@ -111,13 +115,9 @@
                 <h2 class="text-2xl font-bold text-purple-400 mb-1">Trigonometry</h2>
                 <p class="text-sm text-slate-400">Evaluate f(x) = A func(Bx + C)</p>
             </div>
-
             <div class="space-y-6 w-full max-w-lg mx-auto">
-                
-                <!-- Function Builder -->
                 <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-700 space-y-4">
                     <h3 class="text-sm text-slate-300 font-semibold text-center mb-4" id="trig-preview">f(x) = A sin(Bx + C)</h3>
-                    
                     <div class="grid grid-cols-2 gap-4">
                         <div class="col-span-2">
                             <label class="text-xs text-slate-400 font-bold ml-1">Function</label>
@@ -127,25 +127,20 @@
                                 <option value="tan">Tangent (tan)</option>
                             </select>
                         </div>
-                        
                         <div class="input-group">
                             <label class="text-xs text-slate-400 font-bold ml-1">A (Amplitude)</label>
                             <input type="number" id="trig-a" placeholder="1" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg p-3 text-white mt-1 focus:border-purple-500 outline-none">
                         </div>
-                        
                         <div class="input-group">
                             <label class="text-xs text-slate-400 font-bold ml-1">B (Frequency)</label>
                             <input type="number" id="trig-b" placeholder="1" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg p-3 text-white mt-1 focus:border-purple-500 outline-none">
                         </div>
-
                         <div class="col-span-2 input-group">
                             <label class="text-xs text-slate-400 font-bold ml-1">C (Phase Shift)</label>
                             <input type="number" id="trig-c" placeholder="0" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg p-3 text-white mt-1 focus:border-purple-500 outline-none">
                         </div>
                     </div>
                 </div>
-
-                <!-- Input X -->
                 <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700">
                     <div class="flex justify-center space-x-4 mb-4">
                         <label class="flex items-center space-x-2 cursor-pointer">
@@ -157,22 +152,64 @@
                             <span class="text-sm text-slate-300">Radians</span>
                         </label>
                     </div>
-
                     <div class="flex items-center gap-4">
                         <div class="flex-1">
                             <label class="text-xs text-slate-400 font-bold ml-1">Value of x</label>
                             <input type="number" id="trig-x" placeholder="Enter x" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg p-3 text-white mt-1 focus:border-purple-500 outline-none">
                         </div>
-                        <button onclick="calculateTrig()" class="h-12 px-6 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg shadow-lg mt-5 transition-colors">
-                            Calculate
-                        </button>
+                        <button onclick="calculateTrig()" class="h-12 px-6 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg shadow-lg mt-5 transition-colors">Calculate</button>
                     </div>
                 </div>
-
-                <!-- Result -->
                 <div class="mt-4 text-center p-4 bg-slate-950 rounded-xl border border-purple-500/30">
                     <p class="text-slate-500 text-xs mb-1">f(x) Value</p>
                     <p class="text-4xl font-mono text-purple-400" id="trig-result">---</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW PAGE: CUSTOM SOLVER -->
+        <div id="custom-page" class="page-section hidden flex-1 p-6 flex flex-col overflow-y-auto">
+            <div class="mb-6 text-center">
+                <h2 class="text-2xl font-bold text-emerald-400 mb-1">Custom Solver</h2>
+                <p class="text-sm text-slate-400">Enter any equation using 'x'</p>
+            </div>
+
+            <div class="space-y-6 w-full max-w-lg mx-auto">
+                
+                <!-- Info Box -->
+                <div class="bg-emerald-900/20 p-4 rounded-lg border border-emerald-500/30 text-sm text-emerald-200">
+                    <p class="font-bold mb-1">Examples:</p>
+                    <ul class="list-disc list-inside space-y-1 text-xs opacity-80">
+                        <li>x^2 + 5x - 3</li>
+                        <li>sin(x) + cos(2*x)</li>
+                        <li>sqrt(x^2 + 1)</li>
+                        <li>(x + 2) / 5</li>
+                    </ul>
+                </div>
+
+                <!-- Equation Input -->
+                <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700">
+                    <label class="text-xs text-slate-400 font-bold ml-1 mb-2 block">f(x) =</label>
+                    <input type="text" id="custom-eq" placeholder="e.g. x^2 + 2x" 
+                           class="w-full bg-slate-800 border border-slate-600 rounded-lg p-4 text-white text-lg font-mono focus:border-emerald-500 focus:outline-none placeholder-slate-600">
+                </div>
+
+                <!-- X Input -->
+                <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700 flex items-center gap-4">
+                    <div class="flex-1">
+                        <label class="text-xs text-slate-400 font-bold ml-1">Value of x</label>
+                        <input type="number" id="custom-x" placeholder="Enter x" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg p-3 text-white mt-1 focus:border-emerald-500 outline-none">
+                    </div>
+                    <button onclick="calculateCustom()" class="h-12 px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg shadow-lg mt-5 transition-colors">
+                        Evaluate
+                    </button>
+                </div>
+
+                <!-- Result -->
+                <div class="mt-4 text-center p-4 bg-slate-950 rounded-xl border border-emerald-500/30">
+                    <p class="text-slate-500 text-xs mb-1">Result</p>
+                    <p class="text-4xl font-mono text-emerald-400" id="custom-result">---</p>
+                    <p class="text-xs text-red-400 mt-2 hidden" id="custom-error"></p>
                 </div>
             </div>
         </div>

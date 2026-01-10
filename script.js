@@ -15,7 +15,6 @@ function showPage(pageId) {
 }
 
 // --- Polynomial Logic ---
-
 function updatePolyInputs(type) {
     const container = document.getElementById('coeff-container');
     if (!container) return;
@@ -24,33 +23,25 @@ function updatePolyInputs(type) {
     
     let configs = [];
 
-    // Define coefficients based on equation type
-    // ax + b
     if (type === 'linear') {
         configs = [
             { id: 'c-a', label: 'a (Slope)', placeholder: 'Enter a' },
             { id: 'c-b', label: 'b (Intercept)', placeholder: 'Enter b' }
         ];
-    } 
-    // ax^2 + bx + c
-    else if (type === 'quadratic') {
+    } else if (type === 'quadratic') {
         configs = [
             { id: 'c-a', label: 'a (x²)', placeholder: 'Enter a' },
             { id: 'c-b', label: 'b (x)', placeholder: 'Enter b' },
             { id: 'c-c', label: 'c (Constant)', placeholder: 'Enter c' }
         ];
-    } 
-    // ax^3 + bx^2 + cx + d
-    else if (type === 'cubic') {
+    } else if (type === 'cubic') {
         configs = [
             { id: 'c-a', label: 'a (x³)', placeholder: 'Enter a' },
             { id: 'c-b', label: 'b (x²)', placeholder: 'Enter b' },
             { id: 'c-c', label: 'c (x)', placeholder: 'Enter c' },
             { id: 'c-d', label: 'd (Constant)', placeholder: 'Enter d' }
         ];
-    } 
-    // ax^4 + bx^3 + cx^2 + dx + e
-    else if (type === 'quartic') {
+    } else if (type === 'quartic') {
         configs = [
             { id: 'c-a', label: 'a (x⁴)', placeholder: 'Enter a' },
             { id: 'c-b', label: 'b (x³)', placeholder: 'Enter b' },
@@ -60,7 +51,6 @@ function updatePolyInputs(type) {
         ];
     }
 
-    // Generate HTML for inputs
     configs.forEach(conf => {
         const div = document.createElement('div');
         div.className = 'input-group flex flex-col';
@@ -72,15 +62,10 @@ function updatePolyInputs(type) {
         container.appendChild(div);
     });
 
-    // Add listeners to new inputs for dynamic preview
     configs.forEach(conf => {
         const input = document.getElementById(conf.id);
-        if (input) {
-            input.addEventListener('input', updatePolyEquationPreview);
-        }
+        if (input) input.addEventListener('input', updatePolyEquationPreview);
     });
-
-    // Initial preview update
     updatePolyEquationPreview();
 }
 
@@ -89,27 +74,16 @@ function updatePolyEquationPreview() {
     const preview = document.getElementById('poly-equation-preview');
     if (!preview) return;
 
-    // Helper to get value or default placeholder with color
     const getVal = (id, char) => {
         const el = document.getElementById(id);
-        // If input has value, return it. Otherwise return blue colored character placeholder
         return (el && el.value !== '') ? el.value : `<span class='text-blue-400'>${char}</span>`;
     };
 
     let html = "";
-
-    if (type === 'linear') {
-        html = `f(x) = ${getVal('c-a', 'a')}x + ${getVal('c-b', 'b')}`;
-    } 
-    else if (type === 'quadratic') {
-        html = `f(x) = ${getVal('c-a', 'a')}x² + ${getVal('c-b', 'b')}x + ${getVal('c-c', 'c')}`;
-    } 
-    else if (type === 'cubic') {
-        html = `f(x) = ${getVal('c-a', 'a')}x³ + ${getVal('c-b', 'b')}x² + ${getVal('c-c', 'c')}x + ${getVal('c-d', 'd')}`;
-    } 
-    else if (type === 'quartic') {
-        html = `f(x) = ${getVal('c-a', 'a')}x⁴ + ${getVal('c-b', 'b')}x³ + ${getVal('c-c', 'c')}x² + ${getVal('c-d', 'd')}x + ${getVal('c-e', 'e')}`;
-    }
+    if (type === 'linear') html = `f(x) = ${getVal('c-a', 'a')}x + ${getVal('c-b', 'b')}`;
+    else if (type === 'quadratic') html = `f(x) = ${getVal('c-a', 'a')}x² + ${getVal('c-b', 'b')}x + ${getVal('c-c', 'c')}`;
+    else if (type === 'cubic') html = `f(x) = ${getVal('c-a', 'a')}x³ + ${getVal('c-b', 'b')}x² + ${getVal('c-c', 'c')}x + ${getVal('c-d', 'd')}`;
+    else if (type === 'quartic') html = `f(x) = ${getVal('c-a', 'a')}x⁴ + ... + ${getVal('c-e', 'e')}`;
 
     preview.innerHTML = html;
 }
@@ -122,11 +96,10 @@ function calculatePoly() {
     const equationDisplay = document.getElementById('poly-equation-display');
 
     if (isNaN(x)) {
-        resultBox.innerText = "Enter x";
+        if(resultBox) resultBox.innerText = "Enter x";
         return;
     }
 
-    // Helper to safely get value or default to 0
     const getVal = (id) => {
         const el = document.getElementById(id);
         return el ? (parseFloat(el.value) || 0) : 0;
@@ -140,37 +113,23 @@ function calculatePoly() {
         const b = getVal('c-b');
         result = (a * x) + b;
         eqString = `${a}(${x}) + ${b}`;
-    } 
-    else if (type === 'quadratic') {
-        const a = getVal('c-a');
-        const b = getVal('c-b');
-        const c = getVal('c-c');
+    } else if (type === 'quadratic') {
+        const a = getVal('c-a'); b = getVal('c-b'); c = getVal('c-c');
         result = (a * x * x) + (b * x) + c;
         eqString = `${a}(${x})² + ${b}(${x}) + ${c}`;
-    } 
-    else if (type === 'cubic') {
-        const a = getVal('c-a');
-        const b = getVal('c-b');
-        const c = getVal('c-c');
-        const d = getVal('c-d');
+    } else if (type === 'cubic') {
+        const a = getVal('c-a'); b = getVal('c-b'); c = getVal('c-c'); d = getVal('c-d');
         result = (a * Math.pow(x, 3)) + (b * Math.pow(x, 2)) + (c * x) + d;
-        eqString = `${a}(${x})³ + ... + ${d}`;
-    } 
-    else if (type === 'quartic') {
-        const a = getVal('c-a');
-        const b = getVal('c-b');
-        const c = getVal('c-c');
-        const d = getVal('c-d');
-        const e = getVal('c-e');
+        eqString = `${a}(${x})³ + ...`;
+    } else if (type === 'quartic') {
+        const a = getVal('c-a'); b = getVal('c-b'); c = getVal('c-c'); d = getVal('c-d'); e = getVal('c-e');
         result = (a * Math.pow(x, 4)) + (b * Math.pow(x, 3)) + (c * Math.pow(x, 2)) + (d * x) + e;
-        eqString = `${a}(${x})⁴ + ... + ${e}`;
+        eqString = `${a}(${x})⁴ + ...`;
     }
 
-    // Display
     if (equationDisplay) equationDisplay.innerText = `Evaluating: ${eqString}`;
     if (resultBox) resultBox.innerText = parseFloat(result.toFixed(6));
 }
-
 
 // --- Trigonometric Logic ---
 function updateTrigPreview() {
@@ -186,18 +145,15 @@ function updateTrigPreview() {
     const a = (aEl && aEl.value) ? aEl.value : 'A';
     const b = (bEl && bEl.value) ? bEl.value : 'B';
     const c = (cEl && cEl.value) ? cEl.value : 'C';
-    
     previewEl.innerHTML = `f(x) = ${a} ${func}( ${b}x + ${c} )`;
 }
 
 function calculateTrig() {
     const func = document.getElementById('trig-func').value;
     const xInput = parseFloat(document.getElementById('trig-x').value);
-    
     const unitEl = document.querySelector('input[name="angle-unit"]:checked');
     const unit = unitEl ? unitEl.value : 'deg';
     
-    // Coefficients
     const getVal = (id, def) => {
         const el = document.getElementById(id);
         return el ? (parseFloat(el.value) || def) : def;
@@ -206,7 +162,6 @@ function calculateTrig() {
     const A = getVal('trig-a', 1);
     const B = getVal('trig-b', 1);
     const C = getVal('trig-c', 0);
-
     const resultBox = document.getElementById('trig-result');
 
     if (isNaN(xInput)) {
@@ -214,13 +169,8 @@ function calculateTrig() {
         return;
     }
 
-    // Prepare the angle (Bx + C)
     let angle = (B * xInput) + C;
-
-    // Convert to radians if user selected Degrees
-    if (unit === 'deg') {
-        angle = angle * (Math.PI / 180);
-    }
+    if (unit === 'deg') angle = angle * (Math.PI / 180);
 
     let result = 0;
     if (func === 'sin') result = A * Math.sin(angle);
@@ -230,24 +180,133 @@ function calculateTrig() {
     if (resultBox) resultBox.innerText = parseFloat(result.toFixed(6));
 }
 
+// --- NEW CUSTOM SOLVER LOGIC ---
+function calculateCustom() {
+    const eqInput = document.getElementById('custom-eq');
+    const xInput = document.getElementById('custom-x');
+    const resultBox = document.getElementById('custom-result');
+    const errorBox = document.getElementById('custom-error');
+
+    // Reset UI
+    resultBox.innerText = "---";
+    errorBox.classList.add('hidden');
+    resultBox.classList.remove('text-red-400');
+    resultBox.classList.add('text-emerald-400');
+
+    if (!eqInput || !xInput) return;
+
+    let expression = eqInput.value;
+    const xVal = parseFloat(xInput.value);
+
+    // --- CLEANUP LOGIC FOR COPIED EQUATIONS ---
+
+    // 1. Remove anything after '=' (e.g., "x^2 - 4 = 0" -> "x^2 - 4")
+    if (expression.includes('=')) {
+        expression = expression.split('=')[0];
+    }
+
+    // 2. Unicode Replacements
+    expression = expression.replace(/𝑥/g, 'x'); 
+    expression = expression.replace(/[−–]/g, '-');
+    expression = expression.replace(/×/g, '*');
+    expression = expression.replace(/÷/g, '/');
+
+    // 3. Remove ALL whitespace
+    // Handles "s i n 4" -> "sin4", "x \n 2" -> "x2"
+    expression = expression.replace(/\s+/g, '');
+
+    // 4. LaTeX specific cleanup
+    // Remove \( and \) wrappers
+    expression = expression.replace(/\\\(/g, '').replace(/\\\)/g, '');
+    
+    // Handle Fractions: \frac{a}{b} -> ((a)/(b))
+    // We loop to handle nested fractions or multiple fractions
+    while (expression.includes('\\frac')) {
+        expression = expression.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '(($1)/($2))');
+    }
+
+    // 5. Inverse Trig special case (sin^{-1} -> asin)
+    // Needs to happen before general trig power heuristic
+    expression = expression.replace(/sin\^\{-1\}/g, 'asin');
+    expression = expression.replace(/cos\^\{-1\}/g, 'acos');
+    expression = expression.replace(/tan\^\{-1\}/g, 'atan');
+
+    // 6. Trig Power Heuristic: sin4(x) -> (sin(x))^4
+    // Matches "sin", "cos", or "tan", followed by a digit, followed by "("
+    // We explicitly wrap the whole thing in parenthesis to ensure correct mathematical order
+    expression = expression.replace(/(sin|cos|tan)(\d+)\(([^)]+)\)/g, '($1($3))^$2');
+
+    // 7. Implicit Power Heuristic: x followed immediately by digit -> x^digit
+    // "x4" -> "x^4"
+    expression = expression.replace(/x(\d+)/g, 'x^$1');
+
+    // 8. General LaTeX/Syntax cleanup
+    // Replace remaining {} with ()
+    expression = expression.replace(/\{/g, '(').replace(/\}/g, ')');
+    // Remove backslashes (e.g. \sin -> sin)
+    expression = expression.replace(/\\/g, '');
+
+
+    if (expression === "") {
+        showError("Please enter an equation");
+        return;
+    }
+    if (isNaN(xVal)) {
+        showError("Please enter a valid number for x");
+        return;
+    }
+
+    try {
+        const scope = {
+            x: xVal,
+            e: Math.E,
+            pi: Math.PI,
+            ln: math.log,     // Natural Logarithm
+            log: math.log10,  // Base 10 Logarithm (Calculator standard)
+            exp: math.exp     // Exponential function
+        };
+
+        const result = math.evaluate(expression, scope);
+        
+        if (typeof result === 'object') {
+            resultBox.innerText = result.toString();
+        } else {
+            resultBox.innerText = parseFloat(result.toFixed(6));
+        }
+
+    } catch (err) {
+        showError("Invalid equation syntax");
+        console.error(err);
+    }
+}
+
+function showError(msg) {
+    const resultBox = document.getElementById('custom-result');
+    const errorBox = document.getElementById('custom-error');
+    
+    resultBox.innerText = "Error";
+    resultBox.classList.remove('text-emerald-400');
+    resultBox.classList.add('text-red-400');
+    
+    errorBox.innerText = msg;
+    errorBox.classList.remove('hidden');
+}
+
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize Polynomial Type Listener
+    // 1. Poly Init
     const polyTypeSelect = document.getElementById('poly-type');
     if (polyTypeSelect) {
         polyTypeSelect.addEventListener('change', function() {
             updatePolyInputs(this.value);
         });
-        // Initial call to set up the default view
         updatePolyInputs(polyTypeSelect.value);
     }
 
-    // 2. Initialize Trigonometry Listeners
-    const trigInputs = ['trig-func', 'trig-a', 'trig-b', 'trig-c'];
-    trigInputs.forEach(id => {
+    // 2. Trig Init
+    ['trig-func', 'trig-a', 'trig-b', 'trig-c'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', updateTrigPreview);
     });
-    // Initial preview
     updateTrigPreview();
 });
